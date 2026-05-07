@@ -1,0 +1,10 @@
+<div class="suggestions-container">
+  <div class="suggestions-grid">
+    <button 
+      *ngFor="let suggestion of suggestions"
+      class="suggestion-chip"
+      (click)="onSuggestionClick(suggestion)">
+      {{ suggestion }}
+    </button>
+  </div>
+</div>

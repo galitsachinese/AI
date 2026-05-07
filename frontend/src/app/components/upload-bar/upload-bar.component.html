@@ -1,0 +1,48 @@
+<div class="upload-bar" 
+     [ngClass]="{ 'dragging': isDragging, 'uploading': isUploading }"
+     (dragover)="onDragOver($event)"
+     (dragleave)="onDragLeave($event)"
+     (drop)="onDrop($event)">
+  
+  <div class="upload-content">
+    <div *ngIf="!isUploading" class="upload-prompt">
+      <div class="upload-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+      </div>
+      <h3>Upload Document</h3>
+      <p>Drag and drop PDF or TXT files here, or click to browse</p>
+      <input type="file" 
+             (change)="onFileSelected($event)"
+             accept=".pdf,.txt"
+             #fileInput>
+      <button class="browse-btn" (click)="fileInput.click()">
+        Browse Files
+      </button>
+    </div>
+
+    <div *ngIf="isUploading" class="upload-progress">
+      <div class="progress-content">
+        <div class="file-info">
+          <span class="file-icon">📄</span>
+          <div class="file-details">
+            <p class="file-name">{{ selectedFile?.name }}</p>
+            <p class="file-size">{{ selectedFile ? (selectedFile.size / 1024).toFixed(2) + ' KB' : '' }}</p>
+          </div>
+        </div>
+        
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+        </div>
+        
+        <div class="progress-status">
+          <span>{{ uploadProgress }}%</span>
+          <button class="cancel-btn" (click)="cancelUpload()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
